@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estante Virtual</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <h1>Estante Virtual</h1>
+            <div class="user-info">
+                <span id="user-name"></span>
+                <a href="/logout" class="btn btn-logout">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="toolbar">
+            <input type="search" id="search-bar" placeholder="Pesquisar por título...">
+            <button id="btn-add-exemplar" class="btn btn-primary admin-only" style="display: none;">
+                Cadastrar Novo Exemplar
+            </button>
+        </div>
+        <div id="exemplares-grid" class="grid-container">
+            </div>
+        <p id="no-results-message" style="display: none;">Nenhum exemplar encontrado.</p>
+    </main>
+
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <img id="modal-capa" src="" alt="Capa do livro">
+            <h2 id="modal-titulo"></h2>
+            <p><strong>Autor:</strong> <span id="modal-autor"></span></p>
+            <p><strong>Editora:</strong> <span id="modal-editora"></span></p>
+            <p><strong>Ano:</strong> <span id="modal-ano"></span></p>
+            <p><strong>Gênero:</strong> <span id="modal-genero"></span></p>
+            <p><strong>Sinopse:</strong></p>
+            <p id="modal-sinopse"></p>
+        </div>
+    </div>
+    
+    <div id="form-modal" class="modal">
+         <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="form-modal-title"></h2>
+            <form id="exemplar-form">
+                <input type="hidden" id="exemplar-id">
+                <div class="form-group">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="autor">Autor</label>
+                    <input type="text" id="autor" required>
+                </div>
+                <div class="form-group">
+                    <label for="editora">Editora</label>
+                    <input type="text" id="editora" required>
+                </div>
+                 <div class="form-group">
+                    <label for="ano_publicacao">Ano de Publicação</label>
+                    <input type="number" id="ano_publicacao" required>
+                </div>
+                 <div class="form-group">
+                    <label for="genero">Gênero</label>
+                    <input type="text" id="genero" required>
+                </div>
+                 <div class="form-group">
+                    <label for="capa_url">URL da Capa</label>
+                    <input type="text" id="capa_url" required>
+                </div>
+                 <div class="form-group">
+                    <label for="sinopse">Sinopse</label>
+                    <textarea id="sinopse" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
